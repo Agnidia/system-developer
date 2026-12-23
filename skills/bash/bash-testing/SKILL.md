@@ -106,12 +106,12 @@ setup() {
 }
 
 make_stub() {  # name, stdout, exit
-    cat >"$STUBS/$1" <<EOF
+    cat >"$STUBS/${1}" <<EOF
 #!/usr/bin/env bash
-echo "$2"
+echo "${2}"
 exit "${3:-0}"
 EOF
-    chmod +x "$STUBS/$1"
+    chmod +x "$STUBS/${1}"
 }
 
 @test "deploy fails when curl returns non-2xx" {
