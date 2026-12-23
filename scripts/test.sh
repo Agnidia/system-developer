@@ -7,6 +7,8 @@
 #   1. shellcheck   — lint every bundled script + scripts/validate.sh + scripts/test.sh
 #   2. bats         — tests/scripts/*.bats
 #   3. pytest       — tests/scripts/*_test.py (via uv if present, else python3)
+#   4. desc-lint and section-lint (warn-only)
+#   5. arg-token-lint
 #
 # Note on formatting: the plugin's own scripts are tab-indented and are NOT
 # shfmt-gated (validate.sh predates and does not pass `shfmt -i 2`). The
@@ -128,6 +130,14 @@ if command -v python3 >/dev/null 2>&1; then
 	printf 'WARN  section-lint (warn-only): %s\n' "${sec_summary:-no summary}"
 else
 	skip "prose-lints" "install python3 (required for desc-lint/section-lint)"
+fi
+
+# --- 5. literal argument tokens ----------------------------------------------
+# FATAL: `$0`–`$9` in a skill or command body can be replaced with the caller's arguments.
+if scripts/arg-token-lint.sh --self-test && scripts/arg-token-lint.sh; then
+	pass "arg-token-lint"
+else
+	fail "arg-token-lint"
 fi
 
 # --- Summary ----------------------------------------------------------------

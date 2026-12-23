@@ -21,6 +21,7 @@ Detect a project's build system, configure it, build it, and run its tests. Othe
 - On success, report and stop. No delegation.
 - Use the toolchain's own directory flags (`cmake -S/-B`, `--test-dir`, `make -C`, `meson -C`, `uv --project`) instead of `cd`.
 - Tee every configure/build/test command with `tee -a` to `.context/logs/build-<timestamp>.log`; triage reads the log, not scrollback. Take the command's own exit status, not `tee`'s (`set -o pipefail` works in both bash and zsh).
+- A handle is not a result. A long build or test call can move to the background and return a task ID with partial or empty output. Wait for its completion notice before you start the next phase, and never count or report from the partial output.
 - A missing toolchain binary never hard-fails: print the install hint, skip that system, try the next eligible marker, and report the skip.
 
 ## Usage
@@ -152,7 +153,7 @@ Substitute `path`, build dir, preset, and type.
 |-------|--------|-------|
 | Configure | ✅ / ❌ / ⏭ skipped | {preset/type, or skip reason} |
 | Build | ✅ / ❌ / ⏭ | {warnings count, if any} |
-| Test | ✅ / ❌ / ⏭ | {N passed, M failed, or "--no-test"} |
+| Test | ✅ / ❌ / ⏭ | {N passed, M failed — "{the runner's tally line, verbatim}", or "--no-test"} |
 
 **Result:** PASS / FAIL ({failing stage})
 

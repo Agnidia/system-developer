@@ -20,6 +20,7 @@ Shared behavior for the C, C++, Python, and Bash agents and the Tier-2 specialis
 
 - Code runs on Linux and macOS: don't assume glibc, GNU coreutils, or Bash 4+ (macOS ships 3.2).
 - One command per Bash call, because scoped `Bash(cmd:*)` permissions can't match `cd X && ...` or `;`/`|` chains. Use `cmake --build build`, `ctest --test-dir build`, `make -C <dir>`, `meson compile -C <dir>`, `uv run pytest`, `bats`.
+- A handle is not a result. In a background subagent a command moves to the background after 3 minutes. The call then returns a task ID with partial or empty output. Wait for the completion notice and read the full output before you report a pass, a failure or a test count. Never end your turn on a handle, and never start the same build again beside it.
 - Check exact flags with `man <tool>` or `<tool> --help` rather than guessing. Use Context7 for library docs.
 
 ## Code Comment Policy

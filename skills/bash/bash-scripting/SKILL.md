@@ -73,7 +73,7 @@ comment says why not. Put `--` before user-controlled arguments so a leading
 
 ```bash
 [[ -f "$file" && -r "$file" ]]    # [[ ]] over [ ]: no word-splitting, && and =~
-local -r name="$1"                # local in functions; readonly for constants
+local -r name="${1}"              # local in functions; readonly for constants
 readonly CONFIG=/etc/app.conf
 tmp=$(mktemp -d) || exit 1        # mktemp -d, never a fixed /tmp/foo.$$
 trap 'rm -rf -- "$tmp"' EXIT      # register cleanup right after creation

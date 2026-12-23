@@ -1,8 +1,8 @@
 # System Developer Plugin
 
-Claude Code plugin for systems and scripting development in **C**, **C++ (17/20/23/26-emerging)**, **Python 3.14**, and **Bash/POSIX shell**, with specialized agents, commands, and skills. Collaborates with the corpflow plugin v4.0.13 for full 11-stage workflow orchestration (PL→AR→TL→DV→**DR**→SR→QA→DC→RE→FN→ST) including the handoff-protocol (planning-N.md, state.json ledger, frontmatter schema). Systems and CLI work defaults to `requires_screenshots: false`; when an evidence gate demands proof, agents attach `cli-fallback` terminal transcripts (build logs, test output, sanitizer reports) instead of screenshots.
+Claude Code plugin for systems and scripting development in **C**, **C++ (17/20/23/26-emerging)**, **Python 3.14**, and **Bash/POSIX shell**, with specialized agents, commands, and skills. Collaborates with the corpflow plugin v4.2.1 for full 11-stage workflow orchestration (PL→AR→TL→DV→**DR**→SR→QA→DC→RE→FN→ST) including the handoff-protocol (planning-N.md, state.json ledger, frontmatter schema). Systems and CLI work defaults to `requires_screenshots: false`; when an evidence gate demands proof, agents attach `cli-fallback` terminal transcripts (build logs, test output, sanitizer reports) instead of screenshots.
 
-**Version**: 1.6.0 | **claude-code min version**: "2.1.170"
+**Version**: 1.7.0 | **claude-code min version**: "2.1.357"
 
 ## What's new in 1.6.0
 
@@ -56,7 +56,7 @@ Claude Code plugin for systems and scripting development in **C**, **C++ (17/20/
 | `sys-code-fixer` | haiku / medium | Minimal-diff remediation for findings from review, `sys-security-auditor`, and `sys-performance-engineer`. Per-language quick-fix playbooks. |
 | `sys-dependency-manager` | haiku / low | Manifests and lockfiles across vcpkg, Conan 2, CMake FetchContent, uv, and pip; CVE/license audit; safe one-at-a-time upgrades with a build+test gate. |
 
-> `sys-performance-engineer` and `sys-security-auditor` are review-only by default; callers may override them to `opus` + `xhigh` for the hardest analyses (Opus 4.8 honors `xhigh`; Sonnet falls back to `high`, so the model must be raised too).
+> `sys-performance-engineer` and `sys-security-auditor` are review-only by default; callers may override them to `opus` + `xhigh` for the hardest analyses.
 
 ## Commands (16)
 

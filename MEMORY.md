@@ -4,10 +4,10 @@
 
 | Field | Value |
 |-------|-------|
-| Plugin version | 1.6.3 |
-| corpflow compatibility | v4.0.13 |
-| Claude Code min required | 2.1.170 |
-| Last updated | 2026-07-29 |
+| Plugin version | 1.7.0 |
+| corpflow compatibility | v4.2.1 |
+| Claude Code min required | 2.1.357 |
+| Last updated | 2026-12-23 |
 
 Version strings move together (plugin.json, marketplace.json metadata, README
 header, this table) per the corpflow `/cc-update` convention.
@@ -134,6 +134,10 @@ Bash 5.2, or mypy/pyright guidance removed):
   IWYU 0.26.
 - **`code-modernize` C23 target profile** added (C17→C23 ledger) plus a `cpp26`
   future stub; **`marketplace.json` keyword sync** to a superset of `plugin.json`.
+
+## Refresh Log (v1.7.0 — 2026-12-23)
+
+Minimum Claude Code 2.1.357, enforced by `engines`. `CORPFLOW.md` gains the required `tests_executed`, body anchors, tree hash, denied reads and `model` overrides, and the raise-only sweep class. A backgrounded call is a handle, not a result. **Why a MINOR**: the enforced minimum changes who can load the plugin.
 
 ## Refresh Log (v1.6.0 — 2026-07-29)
 
